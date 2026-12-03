@@ -1,0 +1,6 @@
+mlx==0.32.4
+mlx-lm==0.32.2
+transformers==5.23.0
+huggingface-hub==2.4.0
+safetensors==0.8.0
+PyYAML==6.0.3

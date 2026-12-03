@@ -1,0 +1,36 @@
+# Смешанный контекст Reply и соседних сообщений.
+
+model: mlx-community/Qwen3-4B-Instruct-2507-4bit
+train: true
+test: true
+data: data/processed_v2
+fine_tune_type: lora
+
+mask_prompt: true  # Loss только по целевой реплике.
+
+num_layers: 16
+lora_parameters:
+  rank: 16
+  scale: 2.0  # alpha / rank
+  dropout: 0.05
+
+batch_size: 4
+grad_accumulation_steps: 1
+grad_checkpoint: true
+max_seq_length: 1536
+
+iters: 1000
+learning_rate: 1.0e-4
+lr_schedule:
+  name: cosine_decay
+  warmup: 50
+  warmup_init: 1.0e-7
+  arguments: [1.0e-4, 950, 1.0e-5]  # Пик, число шагов спада, минимум.
+
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 25
+test_batches: 50
+save_every: 100
+adapter_path: adapters/qwen3-4b-r16-v2
+seed: 42

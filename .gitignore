@@ -1,0 +1,33 @@
+# Локальные данные, веса и заметки
+/data/
+/adapters/
+/models/
+/baseline/out/
+/.local/
+/finetune/compare*.md
+messages*.html
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.log
+
+# Структурированные выгрузки. Исключения — публичные сценарии и оценки.
+*.json
+*.jsonl
+*.csv
+!/finetune/booking_scenarios.jsonl
+!/finetune/revizor_prompts.jsonl
+!/finetune/revizor_transfer.jsonl
+!/results/booking-actions-scores.csv
+
+# Окружение и кеши
+/.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
